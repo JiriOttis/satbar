@@ -11,8 +11,8 @@ publish = false
 
 [dependencies]
 serde_json = "1"
-tiny-skia = { version = "0.11.4", default-features = false, features = ["std"] }
-windows-sys = { version = "0.61", features = [
+tiny-skia = { version = "0.12.0", default-features = false, features = ["std"] }
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
@@ -28,7 +28,7 @@ windows-sys = { version = "0.61", features = [
 
 [build-dependencies]
 winresource = "0.1"
-tiny-skia = { version = "0.11.4", default-features = false, features = ["std"] }
+tiny-skia = { version = "0.12.0", default-features = false, features = ["std"] }
 
 [profile.release]
 opt-level = "s"
