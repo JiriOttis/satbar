@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement to Satbar.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe when you would use this and how you handle it today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would it work?
+      description: Consider the limited space on the taskbar and whether this belongs in the panel.

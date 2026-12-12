@@ -1,0 +1,46 @@
+name: Draft Windows release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and attach Windows x64
+    if: github.ref_type == 'tag'
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --no-self-update
+      - name: Check formatting, lint and run offline tests
+        run: ./scripts/check.ps1
+      - name: Verify tag and build the portable archive
+        run: ./scripts/package.ps1 -Tag $env:RELEASE_TAG
+      - name: Create a draft with the ZIP and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $tag = $env:RELEASE_TAG
+          $notes = "docs/releases/$tag.md"
+          if (!(Test-Path -LiteralPath $notes -PathType Leaf)) { throw "Missing $notes" }
+          $commit = gh api "repos/$env:GH_REPO/commits/$tag" --jq .sha
+          if ($LASTEXITCODE -or $commit -ne (git rev-parse HEAD)) { throw 'Remote tag changed' }
+          $zip = "dist/Satbar-$($tag.Substring(1))-windows-x64.zip"
+          gh release create $tag $zip dist/SHA256SUMS.txt --draft --verify-tag --title "Satbar $tag" --notes-file $notes
+          if ($LASTEXITCODE) { throw 'Check existing drafts before retrying' }

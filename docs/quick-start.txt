@@ -1,0 +1,25 @@
+SATBAR  /  Bitcoin for the Windows 11 taskbar
+
+Extract all files into a folder you want to keep. Open Satbar.exe.
+Look for the Bitcoin price just left of the notification area on
+the primary taskbar. No account or API key is needed.
+
+Click the price to open the chart. Pick a period below the chart or
+press the left and right arrow keys. Press Esc to close the panel.
+Right-click the price to refresh, mirror it in a window or quit.
+
+The arrow and percentage compare the latest BTC/USD price with the
+start of the selected period. The default is 24 hours. An ellipsis
+means history is loading. A dash by itself means it is unavailable.
+Stale means you are seeing the last successful quote.
+
+Satbar requests prices directly from Bitstamp about every 15 seconds.
+Prices can be delayed. Bitstamp's data terms apply independently of
+the software license. See https://www.bitstamp.net/api/ for details.
+
+Source and support    https://github.com/JiriOttis/satbar
+Latest release        https://github.com/JiriOttis/satbar/releases/latest
+
+To update, quit Satbar and extract the new release into a new folder.
+To remove it, quit Satbar and delete the extracted files. Your period
+preference is stored in %LOCALAPPDATA%\Satbar\period.txt.

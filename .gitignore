@@ -1,0 +1,16 @@
+/.tools/
+/target/
+/dist/
+*.exe
+*.pdb
+*.zip
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+/.idea/
+/.vscode/
+Thumbs.db
+Desktop.ini

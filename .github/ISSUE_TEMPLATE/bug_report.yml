@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a problem with the ticker, window placement or market data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, follow SECURITY.md. Please crop screenshots to the ticker and remove personal information.
+  - type: input
+    id: version
+    attributes:
+      label: Satbar version
+      description: Open Satbar.exe properties and look under Details.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      placeholder: Windows 11, build 26200
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Display and taskbar settings
+      description: Include scaling, monitor count, auto-hide, taskbar position and any shell customization.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For price issues, include the selected period and approximate UTC time.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
